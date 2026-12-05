@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tshiko Wellness Foundation | Preserving Heritage, Promoting Wellness</title>
+    <meta name="description" content="Advancing indigenous knowledge, promoting healthier communities and empowering future generations through wellness, culture and environmental conservation.">
+    
+    <!-- Google Fonts: Poppins for Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        tshiko: {
+                            navy: '#082B55',
+                            navyLight: '#0E3F7A',
+                            green: '#238A35',
+                            leaf: '#66B82E',
+                            cream: '#F7F8F2',
+                            gold: '#EBAE26',
+                            white: '#FFFFFF',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(8, 43, 85, 0.08)',
+                        'card': '0 20px 40px -15px rgba(8, 43, 85, 0.1)',
+                        'glow-green': '0 0 25px rgba(35, 138, 53, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Animations, Glassmorphism, Sliding Background, and Day/Night Mode -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: transparent;
+            color: #082B55;
+            overflow-x: hidden;
+            transition: color 0.35s ease;
+        }
+
+        html.dark body {
+            color: #F7F8F2;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Global Full-Website Fixed Sliding Background */
+        #global-bg-slider {
+            position: fixed;
+            inset: 0;
+            z-index: -20;
+            overflow: hidden;
+            background-color: #082B55;
+        }
+
+        .bg-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transform: translateX(6%) scale(1.06);
+            transition: opacity 1.4s ease-in-out, transform 7s ease-out;
+        }
+
+        .bg-slide.active {
+            opacity: 1;
+            transform: translateX(0%) scale(1.02);
+        }
+
+        /* Day & Night Overlay over the Sliding Background */
+        #global-bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(8, 43, 85, 0.72) 0%, rgba(35, 138, 53, 0.52) 100%);
+            transition: background 0.5s ease;
+        }
+
+        html.dark #global-bg-overlay {
+            background: linear-gradient(135deg, rgba(4, 18, 38, 0.88) 0%, rgba(8, 43, 85, 0.82) 100%);
+        }
+
+        /* Translucent Glass Sections so the Sliding Background Shows Across the Entire Website */
+        .section-surface-light {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        html.dark .section-surface-light {
+            background: rgba(8, 28, 56, 0.86);
+        }
+
+        .section-surface-cream {
+            background: rgba(247, 248, 242, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        html.dark .section-surface-cream {
+            background: rgba(5, 21, 43, 0.88);
+        }
+
+        /* Subtle Venda-inspired geometric pattern background */
+        .venda-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23082B55' stroke-width='0.75' stroke-opacity='0.04'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 10l20 20-20 20-20-20z'/%3E%3Cpath d='M30 20l10 10-10 10-10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .venda-pattern-light {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23FFFFFF' stroke-width='0.75' stroke-opacity='0.06'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 10l20 20-20 20-20-20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(8, 43, 85, 0.08);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        html.dark .glass-nav {
+            background: rgba(6, 23, 46, 0.92);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        html.dark .glass-card {
+            background: rgba(8, 35, 70, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger Delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Floating Leaf & WhatsApp Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        @keyframes floatWhatsApp {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .animate-whatsapp {
+            animation: floatWhatsApp 3.5s ease-in-out infinite;
+        }
+
+        /* Accordion Transitions */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-out;
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+            background-color: #238A35;
+            color: #FFFFFF;
+        }
+
+        /* Respect Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tshiko-leaf selection:text-white">
+
+    <!-- =====================================================================
+         GLOBAL FULL-WEBSITE SLIDING BACKGROUND (pic 1.jpeg to pic 7.jpeg)
+    ====================================================================== -->
+    <div id="global-bg-slider" aria-hidden="true">
+        <img src="pic 1.jpeg" alt="" class="bg-slide active" onerror="this.src='https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2000&q=85'">
+        <img src="pic 2.jpeg" alt="" class="bg-slide" onerror="this.src='https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=2000&q=85'">
+        <img src="pic 3.jpeg" alt="" class="bg-slide" onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=2000&q=85'">
+        <img src="pic 4.jpeg" alt="" class="bg-slide" onerror="this.src='https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=2000&q=85'">
+        <img src="pic 5.jpeg" alt="" class="bg-slide" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2000&q=85'">
+        <img src="pic 6.jpeg" alt="" class="bg-slide" onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=85'">
+        <img src="pic 7.jpeg" alt="" class="bg-slide" onerror="this.src='https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=2000&q=85'">
+    </div>
+    <div id="global-bg-overlay" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         SECTION 1 — PREMIUM NAVIGATION
+    ====================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24 md:h-28">
+                
+                <!-- Enlarged Official Foundation Logo (logo.jpeg) -->
+                <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white border-2 border-tshiko-green/25 overflow-hidden flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-105 transition-all duration-300 shrink-0">
+                        <img src="logo.jpeg" 
+                             alt="Tshiko Wellness Foundation Official Logo" 
+                             class="w-full h-full object-contain p-1"
+                             onerror="this.src='https://placehold.co/160x160/FFFFFF/082B55?text=TSHIKO'">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-lg md:text-xl tracking-tight text-tshiko-navy dark:text-white leading-none">TSHIKO</span>
+                        <span class="font-heading font-semibold text-xs md:text-sm tracking-widest text-tshiko-green dark:text-tshiko-leaf uppercase mt-1">Wellness Foundation</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links (Home, About Us, Services, Gallery, Contact) -->
+                <nav class="hidden lg:flex items-center space-x-8" aria-label="Main Navigation">
+                    <a href="#home" class="text-sm font-semibold text-tshiko-navy dark:text-tshiko-cream hover:text-tshiko-green dark:hover:text-tshiko-leaf transition-colors">Home</a>
+                    <a href="#about" class="text-sm font-semibold text-tshiko-navy dark:text-tshiko-cream hover:text-tshiko-green dark:hover:text-tshiko-leaf transition-colors">About Us</a>
+                    <a href="#services" class="text-sm font-semibold text-tshiko-navy dark:text-tshiko-cream hover:text-tshiko-green dark:hover:text-tshiko-leaf transition-colors">Services</a>
+                    <a href="#gallery" class="text-sm font-semibold text-tshiko-navy dark:text-tshiko-cream hover:text-tshiko-green dark:hover:text-tshiko-leaf transition-colors">Gallery</a>
+                    <a href="#contact" class="text-sm font-semibold text-tshiko-navy dark:text-tshiko-cream hover:text-tshiko-green dark:hover:text-tshiko-leaf transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop Day/Night Toggle & CTA Button -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <!-- Day / Night Switch -->
+                    <button id="theme-toggle-desktop" type="button" aria-label="Toggle Day and Night Mode" class="relative inline-flex items-center w-16 h-9 rounded-full bg-tshiko-cream dark:bg-tshiko-navy border border-tshiko-navy/15 dark:border-white/20 p-1 shadow-inner transition-colors duration-300 focus:outline-none">
+                        <span class="sr-only">Toggle Day and Night Mode</span>
+                        <span id="theme-knob-desktop" class="w-7 h-7 rounded-full bg-tshiko-gold dark:bg-tshiko-leaf text-white flex items-center justify-center shadow-md transform transition-transform duration-300 translate-x-0 dark:translate-x-7">
+                            <!-- Sun Icon (Day) -->
+                            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            <!-- Moon Icon (Night) -->
+                            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        </span>
+                    </button>
+
+                    <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-tshiko-green to-tshiko-leaf text-white font-heading font-semibold text-sm shadow-md hover:shadow-glow-green hover:-translate-y-0.5 transition-all duration-300">
+                        <span>Get Involved</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Controls: Day/Night Toggle + Animated Hamburger Button -->
+                <div class="flex lg:hidden items-center gap-2.5">
+                    <button id="theme-toggle-mobile" type="button" aria-label="Toggle Day and Night Mode" class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight text-tshiko-navy dark:text-tshiko-gold border border-tshiko-navy/10 dark:border-white/15 transition-colors">
+                        <!-- Sun Icon (Day) -->
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <!-- Moon Icon (Night) -->
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-3 rounded-xl text-tshiko-navy dark:text-white hover:bg-tshiko-cream dark:hover:bg-tshiko-navyLight focus:outline-none transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle Navigation Menu">
+                        <div class="w-6 h-5 relative flex flex-col justify-between">
+                            <span id="ham-top" class="w-full h-0.5 bg-tshiko-navy dark:bg-white rounded-full transition-all duration-300 origin-left"></span>
+                            <span id="ham-mid" class="w-full h-0.5 bg-tshiko-green dark:bg-tshiko-leaf rounded-full transition-all duration-300"></span>
+                            <span id="ham-bot" class="w-full h-0.5 bg-tshiko-navy dark:bg-white rounded-full transition-all duration-300 origin-left"></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-tshiko-navy border-t border-tshiko-navy/10 dark:border-white/10 shadow-2xl">
+            <div class="px-5 pt-4 pb-8 space-y-2">
+                <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tshiko-navy dark:text-white hover:bg-tshiko-cream dark:hover:bg-tshiko-navyLight hover:text-tshiko-green transition-colors">Home</a>
+                <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tshiko-navy dark:text-white hover:bg-tshiko-cream dark:hover:bg-tshiko-navyLight hover:text-tshiko-green transition-colors">About Us</a>
+                <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tshiko-navy dark:text-white hover:bg-tshiko-cream dark:hover:bg-tshiko-navyLight hover:text-tshiko-green transition-colors">Services</a>
+                <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tshiko-navy dark:text-white hover:bg-tshiko-cream dark:hover:bg-tshiko-navyLight hover:text-tshiko-green transition-colors">Gallery</a>
+                <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-tshiko-navy dark:text-white hover:bg-tshiko-cream dark:hover:bg-tshiko-navyLight hover:text-tshiko-green transition-colors">Contact</a>
+                <div class="pt-4">
+                    <a href="#contact" class="mobile-link w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-tshiko-green to-tshiko-leaf text-white font-heading font-semibold text-base shadow-md">
+                        <span>Get Involved</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECTION 2 — HERO SECTION
+    ====================================================================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+        <!-- Subtle Cultural Pattern Overlay -->
+        <div class="absolute inset-0 venda-pattern-light pointer-events-none"></div>
+
+        <!-- Floating Decorative Botanical Elements -->
+        <div class="hidden md:block absolute top-36 right-16 z-10 pointer-events-none animate-float-slow opacity-30">
+            <svg class="w-28 h-28 text-tshiko-leaf" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 5C25 25 15 55 30 85C60 75 80 45 50 5Z"/>
+            </svg>
+        </div>
+        <div class="hidden md:block absolute bottom-20 left-12 z-10 pointer-events-none animate-float-slow opacity-20" style="animation-delay: 2s;">
+            <svg class="w-20 h-20 text-tshiko-gold" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+                <polygon points="50,5 95,50 50,95 5,50"/>
+                <polygon points="50,20 80,50 50,80 20,50"/>
+            </svg>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <!-- Subtle Gold & Cream Heritage Pill -->
+                <div class="reveal inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-tshiko-cream text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-tshiko-gold"></span>
+                    <span>Live Well • Do Good • Inspire Change</span>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="reveal delay-100 font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.15] tracking-tight mb-6 drop-shadow-md">
+                    Preserving Our Heritage. <br class="hidden sm:block">
+                    <span class="text-tshiko-leaf">Promoting Wellness.</span> <br class="hidden sm:block">
+                    Inspiring Change.
+                </h1>
+
+                <!-- Supporting Text -->
+                <p class="reveal delay-200 text-base sm:text-lg lg:text-xl text-white/95 font-normal leading-relaxed mb-10 max-w-2xl drop-shadow">
+                    Advancing indigenous knowledge, promoting healthier communities and empowering future generations through wellness, culture and environmental conservation.
+                </p>
+
+                <!-- Primary & Secondary CTA Buttons -->
+                <div class="reveal delay-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <a href="#about" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-tshiko-green to-tshiko-leaf text-white font-heading font-semibold text-base shadow-lg hover:shadow-glow-green hover:-translate-y-0.5 transition-all duration-300">
+                        <span>Discover Our Foundation</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/15 hover:bg-white text-white hover:text-tshiko-navy border border-white/35 backdrop-blur-md font-heading font-semibold text-base transition-all duration-300">
+                        <span>Get Involved</span>
+                    </a>
+                </div>
+
+                <!-- Four Brand Pillars Strip -->
+                <div class="reveal delay-400 mt-14 pt-8 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="flex items-center gap-2.5 text-white text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-gold shrink-0"></span>
+                        <span>Mental Wellness</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-white text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-leaf shrink-0"></span>
+                        <span>Physical Wellness</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-white text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-gold shrink-0"></span>
+                        <span>Community Empowerment</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-white text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-leaf shrink-0"></span>
+                        <span>Environmental Care</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 — ABOUT TSHIKO WELLNESS FOUNDATION
+    ====================================================================== -->
+    <section id="about" class="py-20 lg:py-28 section-surface-light relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Column: Narrative & Registration -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tshiko-cream dark:bg-tshiko-navy border border-tshiko-green/20 text-tshiko-green dark:text-tshiko-leaf text-xs font-semibold uppercase tracking-wider mb-5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-tshiko-green dark:bg-tshiko-leaf"></span>
+                        <span>About Us</span>
+                    </div>
+
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] text-tshiko-navy dark:text-white leading-tight mb-6">
+                        Wellness Rooted in Heritage. <span class="text-tshiko-green dark:text-tshiko-leaf">Impact Driven by Community.</span>
+                    </h2>
+
+                    <div class="space-y-5 text-base sm:text-lg text-slate-700 dark:text-tshiko-cream/90 leading-relaxed mb-8">
+                        <p>
+                            Tshiko Wellness Foundation is committed to preserving and promoting Venda indigenous knowledge systems, advancing community wellness, encouraging healthy lifestyles and empowering vulnerable groups.
+                        </p>
+                        <p>
+                            Through education, research, community programmes and collaboration, we seek to build healthier minds, stronger communities and a better tomorrow.
+                        </p>
+                    </div>
+
+                    <!-- Registration Badge Card -->
+                    <div class="inline-flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl bg-tshiko-cream dark:bg-tshiko-navy border border-tshiko-navy/10 dark:border-white/15 shadow-soft">
+                        <div class="w-12 h-12 rounded-xl bg-tshiko-navy dark:bg-tshiko-navyLight text-tshiko-gold flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-tshiko-green dark:text-tshiko-leaf">Registered Non-Profit Entity</span>
+                            <span class="font-heading font-bold text-base sm:text-lg text-tshiko-navy dark:text-white">Registration No: 2026/621378/08</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: South African Nature Visual Frame -->
+                <div class="lg:col-span-6 reveal delay-200">
+                    <div class="relative">
+                        <!-- Decorative Accent Frame -->
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-tshiko-green/25 via-tshiko-leaf/15 to-tshiko-gold/25 rounded-[2rem] blur-sm"></div>
+                        
+                        <div class="relative rounded-[1.75rem] overflow-hidden shadow-card border-4 border-white dark:border-tshiko-navyLight">
+                            <img src="pic 2.jpeg" 
+                                 alt="Vibrant South African natural valley and indigenous flora" 
+                                 class="w-full h-[380px] sm:h-[460px] object-cover hover:scale-105 transition-transform duration-700"
+                                 onerror="this.src='https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=85'">
+                            
+                            <!-- Floating Glass Tagline Overlay -->
+                            <div class="absolute bottom-5 left-5 right-5 glass-card p-5 rounded-2xl shadow-lg">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div>
+                                        <p class="font-heading font-bold text-sm sm:text-base text-tshiko-navy dark:text-white">Live Well • Do Good • Inspire Change</p>
+                                        <p class="text-xs text-slate-600 dark:text-tshiko-cream/80 mt-0.5">Rooted in Venda Heritage & Holistic Community Care</p>
+                                    </div>
+                                    <span class="w-10 h-10 rounded-full bg-tshiko-green text-white flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 — OUR SIX CORE OBJECTIVES
+    ====================================================================== -->
+    <section id="objectives" class="py-20 lg:py-28 section-surface-cream venda-pattern relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-tshiko-navy border border-tshiko-navy/10 dark:border-white/15 text-tshiko-navy dark:text-tshiko-cream text-xs font-semibold uppercase tracking-wider mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tshiko-gold"></span>
+                    <span>Our Six Core Objectives</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] text-tshiko-navy dark:text-white leading-tight">
+                    Our Purpose. <span class="text-tshiko-green dark:text-tshiko-leaf">Our Commitment.</span>
+                </h2>
+            </div>
+
+            <!-- 6 Objective Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Objective 01 -->
+                <div class="reveal group bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft hover:shadow-card border border-tshiko-navy/5 dark:border-white/10 hover:border-tshiko-green/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-tshiko-cream dark:bg-tshiko-navyLight group-hover:bg-tshiko-green text-tshiko-green dark:text-tshiko-leaf group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                            </div>
+                            <span class="font-heading font-extrabold text-2xl text-tshiko-navy/15 dark:text-white/20 group-hover:text-tshiko-gold transition-colors">01</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tshiko-navy dark:text-white mb-3">Preserve Indigenous Knowledge</h3>
+                        <p class="text-slate-600 dark:text-tshiko-cream/85 text-sm sm:text-base leading-relaxed">
+                            Preserve, document, and promote Venda indigenous knowledge systems related to health, healing, culture, environmental conservation, and traditional values.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-tshiko-green dark:text-tshiko-leaf">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-leaf"></span>
+                        <span>Cultural & Heritage Stewardship</span>
+                    </div>
+                </div>
+
+                <!-- Objective 02 -->
+                <div class="reveal delay-100 group bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft hover:shadow-card border border-tshiko-navy/5 dark:border-white/10 hover:border-tshiko-green/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-tshiko-cream dark:bg-tshiko-navyLight group-hover:bg-tshiko-navy text-tshiko-navy dark:text-tshiko-gold group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                            </div>
+                            <span class="font-heading font-extrabold text-2xl text-tshiko-navy/15 dark:text-white/20 group-hover:text-tshiko-gold transition-colors">02</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tshiko-navy dark:text-white mb-3">Research and Collaboration</h3>
+                        <p class="text-slate-600 dark:text-tshiko-cream/85 text-sm sm:text-base leading-relaxed">
+                            Facilitate research on indigenous wellness practices and encourage collaboration between traditional knowledge holders and health professionals.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-tshiko-navy dark:text-tshiko-gold">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-gold"></span>
+                        <span>Knowledge Exchange</span>
+                    </div>
+                </div>
+
+                <!-- Objective 03 -->
+                <div class="reveal delay-200 group bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft hover:shadow-card border border-tshiko-navy/5 dark:border-white/10 hover:border-tshiko-green/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-tshiko-cream dark:bg-tshiko-navyLight group-hover:bg-tshiko-green text-tshiko-green dark:text-tshiko-leaf group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </div>
+                            <span class="font-heading font-extrabold text-2xl text-tshiko-navy/15 dark:text-white/20 group-hover:text-tshiko-gold transition-colors">03</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tshiko-navy dark:text-white mb-3">Community Wellness</h3>
+                        <p class="text-slate-600 dark:text-tshiko-cream/85 text-sm sm:text-base leading-relaxed">
+                            Organise community wellness programmes, health promotion campaigns, sports, and recreational activities.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-tshiko-green dark:text-tshiko-leaf">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-leaf"></span>
+                        <span>Active & Healthy Communities</span>
+                    </div>
+                </div>
+
+                <!-- Objective 04 -->
+                <div class="reveal group bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft hover:shadow-card border border-tshiko-navy/5 dark:border-white/10 hover:border-tshiko-green/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-tshiko-cream dark:bg-tshiko-navyLight group-hover:bg-tshiko-navy text-tshiko-navy dark:text-tshiko-gold group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                            </div>
+                            <span class="font-heading font-extrabold text-2xl text-tshiko-navy/15 dark:text-white/20 group-hover:text-tshiko-gold transition-colors">04</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tshiko-navy dark:text-white mb-3">Education and Training</h3>
+                        <p class="text-slate-600 dark:text-tshiko-cream/85 text-sm sm:text-base leading-relaxed">
+                            Conduct training, workshops, seminars, and conferences on wellness, leadership, life skills, and indigenous knowledge.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-tshiko-navy dark:text-tshiko-gold">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-gold"></span>
+                        <span>Leadership & Capacity Building</span>
+                    </div>
+                </div>
+
+                <!-- Objective 05 -->
+                <div class="reveal delay-100 group bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft hover:shadow-card border border-tshiko-navy/5 dark:border-white/10 hover:border-tshiko-green/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-tshiko-cream dark:bg-tshiko-navyLight group-hover:bg-tshiko-green text-tshiko-green dark:text-tshiko-leaf group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                            </div>
+                            <span class="font-heading font-extrabold text-2xl text-tshiko-navy/15 dark:text-white/20 group-hover:text-tshiko-gold transition-colors">05</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tshiko-navy dark:text-white mb-3">Supporting Vulnerable Groups</h3>
+                        <p class="text-slate-600 dark:text-tshiko-cream/85 text-sm sm:text-base leading-relaxed">
+                            Support vulnerable groups, including children, youth, women, older persons, and people with disabilities.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-tshiko-green dark:text-tshiko-leaf">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-leaf"></span>
+                        <span>Inclusive Community Support</span>
+                    </div>
+                </div>
+
+                <!-- Objective 06 -->
+                <div class="reveal delay-200 group bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft hover:shadow-card border border-tshiko-navy/5 dark:border-white/10 hover:border-tshiko-green/40 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-tshiko-cream dark:bg-tshiko-navyLight group-hover:bg-tshiko-navy text-tshiko-navy dark:text-tshiko-gold group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            </div>
+                            <span class="font-heading font-extrabold text-2xl text-tshiko-navy/15 dark:text-white/20 group-hover:text-tshiko-gold transition-colors">06</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tshiko-navy dark:text-white mb-3">Healthy Lifestyle Promotion</h3>
+                        <p class="text-slate-600 dark:text-tshiko-cream/85 text-sm sm:text-base leading-relaxed">
+                            Promote healthy lifestyles through nutrition education, physical activity, and disease prevention initiatives.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-tshiko-navy dark:text-tshiko-gold">
+                        <span class="w-2 h-2 rounded-full bg-tshiko-gold"></span>
+                        <span>Preventative Health & Nutrition</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 — SERVICES & PROGRAMMES (#services)
+    ====================================================================== -->
+    <section id="services" class="py-20 lg:py-28 section-surface-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tshiko-cream dark:bg-tshiko-navy border border-tshiko-green/20 text-tshiko-green dark:text-tshiko-leaf text-xs font-semibold uppercase tracking-wider mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-tshiko-green dark:bg-tshiko-leaf"></span>
+                        <span>Our Services & Programmes</span>
+                    </div>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] text-tshiko-navy dark:text-white leading-tight">
+                        Creating Positive Change <span class="text-tshiko-green dark:text-tshiko-leaf">Through Action.</span>
+                    </h2>
+                </div>
+                <p class="text-slate-600 dark:text-tshiko-cream/85 text-base max-w-md">
+                    Translating our six core objectives into structured, community-centred services and initiatives across South Africa.
+                </p>
+            </div>
+
+            <!-- 4 Programme Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Programme 1 -->
+                <div class="reveal group rounded-[2rem] overflow-hidden bg-tshiko-cream/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/5 dark:border-white/10 shadow-soft hover:shadow-card transition-all duration-500 flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="pic 3.jpeg" 
+                             alt="Indigenous Knowledge Preservation" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-tshiko-navy/85 via-tshiko-navy/25 to-transparent"></div>
+                        <div class="absolute top-5 left-5 w-12 h-12 rounded-2xl bg-white/95 text-tshiko-green flex items-center justify-center shadow-md">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <span class="absolute bottom-4 left-6 text-xs font-semibold uppercase tracking-wider text-tshiko-gold">Pillar 01 • Heritage & Research</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-bold text-2xl text-tshiko-navy dark:text-white mb-3">Indigenous Knowledge Preservation</h3>
+                            <p class="text-slate-600 dark:text-tshiko-cream/85 text-base leading-relaxed">
+                                Documenting and safeguarding Venda indigenous knowledge systems related to health, culture, and traditional values while fostering respectful research collaboration between traditional knowledge holders and health professionals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programme 2 -->
+                <div class="reveal delay-100 group rounded-[2rem] overflow-hidden bg-tshiko-cream/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/5 dark:border-white/10 shadow-soft hover:shadow-card transition-all duration-500 flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="pic 4.jpeg" 
+                             alt="Community Health and Wellness" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-tshiko-navy/85 via-tshiko-navy/25 to-transparent"></div>
+                        <div class="absolute top-5 left-5 w-12 h-12 rounded-2xl bg-white/95 text-tshiko-green flex items-center justify-center shadow-md">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        </div>
+                        <span class="absolute bottom-4 left-6 text-xs font-semibold uppercase tracking-wider text-tshiko-gold">Pillar 02 • Holistic Wellbeing</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-bold text-2xl text-tshiko-navy dark:text-white mb-3">Community Health and Wellness</h3>
+                            <p class="text-slate-600 dark:text-tshiko-cream/85 text-base leading-relaxed">
+                                Organising inclusive wellness programmes, health promotion campaigns, nutrition education, physical activity, sports, and disease prevention initiatives to nurture healthier minds and bodies.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programme 3 -->
+                <div class="reveal group rounded-[2rem] overflow-hidden bg-tshiko-cream/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/5 dark:border-white/10 shadow-soft hover:shadow-card transition-all duration-500 flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="pic 5.jpeg" 
+                             alt="Youth and Community Empowerment" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-tshiko-navy/85 via-tshiko-navy/25 to-transparent"></div>
+                        <div class="absolute top-5 left-5 w-12 h-12 rounded-2xl bg-white/95 text-tshiko-green flex items-center justify-center shadow-md">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <span class="absolute bottom-4 left-6 text-xs font-semibold uppercase tracking-wider text-tshiko-gold">Pillar 03 • Education & Support</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-bold text-2xl text-tshiko-navy dark:text-white mb-3">Youth and Community Empowerment</h3>
+                            <p class="text-slate-600 dark:text-tshiko-cream/85 text-base leading-relaxed">
+                                Conducting workshops, leadership seminars, and life skills training while uplifting vulnerable groups—including children, youth, women, older persons, and people with disabilities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programme 4 -->
+                <div class="reveal delay-100 group rounded-[2rem] overflow-hidden bg-tshiko-cream/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/5 dark:border-white/10 shadow-soft hover:shadow-card transition-all duration-500 flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="pic 6.jpeg" 
+                             alt="Environmental Conservation" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-tshiko-navy/85 via-tshiko-navy/25 to-transparent"></div>
+                        <div class="absolute top-5 left-5 w-12 h-12 rounded-2xl bg-white/95 text-tshiko-green flex items-center justify-center shadow-md">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <span class="absolute bottom-4 left-6 text-xs font-semibold uppercase tracking-wider text-tshiko-gold">Pillar 04 • Natural Stewardship</span>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-bold text-2xl text-tshiko-navy dark:text-white mb-3">Environmental Conservation</h3>
+                            <p class="text-slate-600 dark:text-tshiko-cream/85 text-base leading-relaxed">
+                                Promoting sustainable stewardship of South Africa's indigenous flora and ecosystems through community education and traditional environmental conservation values.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6 — GALLERY & INDIGENOUS HERITAGE (#gallery)
+    ====================================================================== -->
+    <section id="gallery" class="py-20 lg:py-28 bg-tshiko-navy/90 backdrop-blur-md text-white venda-pattern-light relative overflow-hidden">
+        <!-- Decorative Radial Glow -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-tshiko-green/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-tshiko-leaf/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-tshiko-gold text-xs font-semibold uppercase tracking-wider mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tshiko-gold"></span>
+                    <span>Gallery & Indigenous Natural Heritage</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] text-white leading-tight mb-4">
+                    Celebrating the Richness of <span class="text-tshiko-leaf">Venda Indigenous Knowledge.</span>
+                </h2>
+                <p class="text-tshiko-cream/85 text-base sm:text-lg leading-relaxed">
+                    Explore our gallery of South African natural heritage, community moments, and two iconic native fruit-bearing trees celebrated in local biodiversity.
+                </p>
+            </div>
+
+            <!-- Two Featured Botanical Cards: NOMBELO & MAPHIPHI -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mb-14">
+                
+                <!-- Card 1: NOMBELO -->
+                <div class="reveal rounded-[2rem] bg-white dark:bg-tshiko-navyLight text-tshiko-navy dark:text-white overflow-hidden shadow-2xl border border-white/20 flex flex-col">
+                    <div class="relative h-72 sm:h-80 bg-tshiko-cream overflow-hidden">
+                        <img src="pic 1.jpeg" 
+                             alt="Nombelo - Englerophytum magalismontanum (Transvaal Milkplum / Stamvrug)" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=1000&q=85'">
+                        <div class="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-tshiko-navy/90 backdrop-blur-md text-white text-xs font-semibold tracking-wider uppercase">
+                            Indigenous Botanical Heritage
+                        </div>
+                        <div class="absolute bottom-4 right-4 px-3.5 py-1 rounded-full bg-tshiko-gold text-tshiko-navy text-xs font-bold">
+                            Venda Name: Nombelo
+                        </div>
+                    </div>
+
+                    <div class="p-8 sm:p-9 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-tshiko-navy dark:text-white tracking-tight">NOMBELO</h3>
+                            <p class="italic text-tshiko-green dark:text-tshiko-leaf font-medium text-base mt-1">Englerophytum magalismontanum</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-tshiko-cream/70 mt-1 mb-5">Transvaal Milkplum / Stamvrug</p>
+                            
+                            <div class="space-y-4 text-slate-600 dark:text-tshiko-cream/85 text-sm sm:text-base leading-relaxed">
+                                <p>
+                                    <strong class="text-tshiko-navy dark:text-white">Botanical & Cultural Significance:</strong> Native to rocky hillsides and woodlands across Limpopo and northern South Africa, the Nombelo tree produces clusters of bright red, sweet-tart fruit directly along its woody stems.
+                                </p>
+                                <p>
+                                    <strong class="text-tshiko-navy dark:text-white">Traditional Heritage Context:</strong> In Venda cultural heritage, Nombelo is valued as a seasonal wild harvest enjoyed fresh by communities and traditionally documented for its cultural role in local foodways and environmental stewardship.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 text-xs text-slate-500 dark:text-tshiko-cream/60">
+                            Presented as part of indigenous botanical education and cultural preservation.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: MAPHIPHI -->
+                <div class="reveal delay-100 rounded-[2rem] bg-white dark:bg-tshiko-navyLight text-tshiko-navy dark:text-white overflow-hidden shadow-2xl border border-white/20 flex flex-col">
+                    <div class="relative h-72 sm:h-80 bg-tshiko-cream overflow-hidden">
+                        <img src="pic 7.jpeg" 
+                             alt="Maphiphi - Garcinia livingstonei (African Mangosteen)" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1000&q=85'">
+                        <div class="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-tshiko-navy/90 backdrop-blur-md text-white text-xs font-semibold tracking-wider uppercase">
+                            Indigenous Botanical Heritage
+                        </div>
+                        <div class="absolute bottom-4 right-4 px-3.5 py-1 rounded-full bg-tshiko-gold text-tshiko-navy text-xs font-bold">
+                            Venda Name: Maphiphi
+                        </div>
+                    </div>
+
+                    <div class="p-8 sm:p-9 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-tshiko-navy dark:text-white tracking-tight">MAPHIPHI</h3>
+                            <p class="italic text-tshiko-green dark:text-tshiko-leaf font-medium text-base mt-1">Garcinia livingstonei</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-tshiko-cream/70 mt-1 mb-5">African Mangosteen</p>
+                            
+                            <div class="space-y-4 text-slate-600 dark:text-tshiko-cream/85 text-sm sm:text-base leading-relaxed">
+                                <p>
+                                    <strong class="text-tshiko-navy dark:text-white">Botanical & Cultural Significance:</strong> Recognised by its distinctive evergreen foliage and vibrant orange-yellow fruit, Maphiphi thrives in warm riverine woodlands and bushveld ecosystems of Southern Africa.
+                                </p>
+                                <p>
+                                    <strong class="text-tshiko-navy dark:text-white">Traditional Heritage Context:</strong> Celebrated in Venda indigenous knowledge for its refreshing fruit and ecological importance, Maphiphi reflects the deep generational bond between communities and native plant conservation.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10 text-xs text-slate-500 dark:text-tshiko-cream/60">
+                            Presented as part of indigenous botanical education and cultural preservation.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Foundation Photo Showcase Grid (pic 1 to pic 7) -->
+            <div class="reveal mb-12">
+                <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-6 text-center">Foundation Visual Gallery</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="rounded-2xl overflow-hidden h-44 sm:h-52 border border-white/15 shadow-md group">
+                        <img src="pic 1.jpeg" alt="Tshiko Wellness Foundation Gallery 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0E3F7A/FFFFFF?text=Gallery+1'">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden h-44 sm:h-52 border border-white/15 shadow-md group">
+                        <img src="pic 2.jpeg" alt="Tshiko Wellness Foundation Gallery 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/238A35/FFFFFF?text=Gallery+2'">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden h-44 sm:h-52 border border-white/15 shadow-md group">
+                        <img src="pic 3.jpeg" alt="Tshiko Wellness Foundation Gallery 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0E3F7A/FFFFFF?text=Gallery+3'">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden h-44 sm:h-52 border border-white/15 shadow-md group">
+                        <img src="pic 4.jpeg" alt="Tshiko Wellness Foundation Gallery 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/238A35/FFFFFF?text=Gallery+4'">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden h-44 sm:h-52 border border-white/15 shadow-md group">
+                        <img src="pic 5.jpeg" alt="Tshiko Wellness Foundation Gallery 5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0E3F7A/FFFFFF?text=Gallery+5'">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden h-44 sm:h-52 border border-white/15 shadow-md group">
+                        <img src="pic 6.jpeg" alt="Tshiko Wellness Foundation Gallery 6" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/238A35/FFFFFF?text=Gallery+6'">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden h-44 sm:h-52 border border-white/15 shadow-md group col-span-2 sm:col-span-1 lg:col-span-2">
+                        <img src="pic 7.jpeg" alt="Tshiko Wellness Foundation Gallery 7" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/800x400/0E3F7A/FFFFFF?text=Gallery+7'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Educational & Scientific Distinction Notice + CTA -->
+            <div class="reveal p-6 sm:p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="max-w-3xl">
+                    <p class="text-xs sm:text-sm text-tshiko-cream/90 leading-relaxed">
+                        <strong class="text-tshiko-gold">Educational & Cultural Note:</strong> The botanical profiles above highlight traditional cultural heritage and indigenous biodiversity knowledge. Traditional uses are distinct from scientifically established medical treatments, and these indigenous plants are presented for cultural and educational awareness rather than as substitutes for professional medical care.
+                    </p>
+                </div>
+                <a href="#contact" class="shrink-0 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-tshiko-green to-tshiko-leaf text-white font-heading font-semibold text-sm shadow-lg hover:shadow-glow-green hover:-translate-y-0.5 transition-all">
+                    <span>Discover Our Heritage</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7 — COMMUNITY TESTIMONIALS (ILLUSTRATIVE PLACEHOLDERS)
+    ====================================================================== -->
+    <section class="py-20 lg:py-28 section-surface-cream venda-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-tshiko-navy border border-tshiko-navy/10 dark:border-white/15 text-tshiko-navy dark:text-tshiko-cream text-xs font-semibold uppercase tracking-wider mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tshiko-green dark:bg-tshiko-leaf"></span>
+                    <span>Community Perspectives</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] text-tshiko-navy dark:text-white leading-tight">
+                    Voices From <span class="text-tshiko-green dark:text-tshiko-leaf">Our Communities.</span>
+                </h2>
+            </div>
+
+            <!-- 3 Illustrative Testimonial Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Testimonial 1 -->
+                <div class="reveal bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft border border-tshiko-navy/5 dark:border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="w-10 h-10 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight text-tshiko-green dark:text-tshiko-leaf flex items-center justify-center font-heading font-extrabold text-2xl">“</span>
+                            <span class="px-3 py-1 rounded-full bg-tshiko-cream dark:bg-tshiko-navyLight text-tshiko-navy/70 dark:text-tshiko-cream/80 text-[11px] font-semibold uppercase tracking-wider">Illustrative Sample</span>
+                        </div>
+                        <p class="text-tshiko-navy dark:text-white font-medium text-base sm:text-lg leading-relaxed mb-6">
+                            "Community wellness initiatives play an important role in bringing people together and encouraging healthier lifestyles."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-tshiko-navy dark:bg-tshiko-navyLight text-white flex items-center justify-center font-heading font-bold text-sm">CM</div>
+                        <div>
+                            <p class="font-heading font-semibold text-sm text-tshiko-navy dark:text-white">Community Member</p>
+                            <p class="text-xs text-tshiko-green dark:text-tshiko-leaf font-medium">Limpopo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="reveal delay-100 bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft border border-tshiko-navy/5 dark:border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="w-10 h-10 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight text-tshiko-green dark:text-tshiko-leaf flex items-center justify-center font-heading font-extrabold text-2xl">“</span>
+                            <span class="px-3 py-1 rounded-full bg-tshiko-cream dark:bg-tshiko-navyLight text-tshiko-navy/70 dark:text-tshiko-cream/80 text-[11px] font-semibold uppercase tracking-wider">Illustrative Sample</span>
+                        </div>
+                        <p class="text-tshiko-navy dark:text-white font-medium text-base sm:text-lg leading-relaxed mb-6">
+                            "Preserving our indigenous knowledge is an important step towards protecting our cultural heritage for future generations."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-tshiko-green text-white flex items-center justify-center font-heading font-bold text-sm">CP</div>
+                        <div>
+                            <p class="font-heading font-semibold text-sm text-tshiko-navy dark:text-white">Community Participant</p>
+                            <p class="text-xs text-tshiko-green dark:text-tshiko-leaf font-medium">South Africa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="reveal delay-200 bg-white/95 dark:bg-tshiko-navy/95 rounded-3xl p-8 shadow-soft border border-tshiko-navy/5 dark:border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="w-10 h-10 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight text-tshiko-green dark:text-tshiko-leaf flex items-center justify-center font-heading font-extrabold text-2xl">“</span>
+                            <span class="px-3 py-1 rounded-full bg-tshiko-cream dark:bg-tshiko-navyLight text-tshiko-navy/70 dark:text-tshiko-cream/80 text-[11px] font-semibold uppercase tracking-wider">Illustrative Sample</span>
+                        </div>
+                        <p class="text-tshiko-navy dark:text-white font-medium text-base sm:text-lg leading-relaxed mb-6">
+                            "Empowering young people through education, wellness and community involvement creates opportunities for a brighter future."
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-tshiko-navy dark:bg-tshiko-navyLight text-tshiko-gold flex items-center justify-center font-heading font-bold text-sm">CV</div>
+                        <div>
+                            <p class="font-heading font-semibold text-sm text-tshiko-navy dark:text-white">Community Volunteer</p>
+                            <p class="text-xs text-tshiko-green dark:text-tshiko-leaf font-medium">South Africa</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Clear Placeholder Disclaimer -->
+            <p class="text-center text-xs text-slate-600 dark:text-tshiko-cream/70 mt-8">
+                * Note: The statements above are illustrative placeholder reflections representing the foundation's community mission.
+            </p>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8 — FREQUENTLY ASKED QUESTIONS (EXACTLY 3 QUESTIONS)
+    ====================================================================== -->
+    <section id="faq" class="py-20 lg:py-28 section-surface-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header -->
+            <div class="text-center mb-14 reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tshiko-cream dark:bg-tshiko-navy border border-tshiko-green/20 text-tshiko-green dark:text-tshiko-leaf text-xs font-semibold uppercase tracking-wider mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tshiko-green dark:bg-tshiko-leaf"></span>
+                    <span>Common Enquiries</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] text-tshiko-navy dark:text-white leading-tight">
+                    Frequently Asked <span class="text-tshiko-green dark:text-tshiko-leaf">Questions.</span>
+                </h2>
+            </div>
+
+            <!-- Accordion Container (Strictly 3 Questions) -->
+            <div class="space-y-4 reveal">
+                
+                <!-- FAQ 1 -->
+                <div class="accordion-item open rounded-2xl bg-tshiko-cream/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/10 dark:border-white/15 overflow-hidden transition-all">
+                    <button type="button" class="accordion-trigger w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-heading font-bold text-base sm:text-lg text-tshiko-navy dark:text-white">
+                            1. What is the main purpose of Tshiko Wellness Foundation?
+                        </span>
+                        <span class="accordion-icon w-9 h-9 rounded-full bg-white dark:bg-tshiko-navyLight text-tshiko-navy dark:text-white flex items-center justify-center shrink-0 shadow-sm transition-all duration-300 font-bold text-xl">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-6 sm:px-8 pb-6 text-slate-600 dark:text-tshiko-cream/85 text-base leading-relaxed border-t border-tshiko-navy/5 dark:border-white/10 pt-4">
+                                Our foundation focuses on preserving Venda indigenous knowledge, promoting wellness, supporting communities and encouraging healthy lifestyles.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="accordion-item rounded-2xl bg-tshiko-cream/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/10 dark:border-white/15 overflow-hidden transition-all">
+                    <button type="button" class="accordion-trigger w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-heading font-bold text-base sm:text-lg text-tshiko-navy dark:text-white">
+                            2. Which communities does the foundation support?
+                        </span>
+                        <span class="accordion-icon w-9 h-9 rounded-full bg-white dark:bg-tshiko-navyLight text-tshiko-navy dark:text-white flex items-center justify-center shrink-0 shadow-sm transition-all duration-300 font-bold text-xl">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-6 sm:px-8 pb-6 text-slate-600 dark:text-tshiko-cream/85 text-base leading-relaxed border-t border-tshiko-navy/5 dark:border-white/10 pt-4">
+                                We support vulnerable groups, including children, youth, women, older persons and people with disabilities.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="accordion-item rounded-2xl bg-tshiko-cream/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/10 dark:border-white/15 overflow-hidden transition-all">
+                    <button type="button" class="accordion-trigger w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-heading font-bold text-base sm:text-lg text-tshiko-navy dark:text-white">
+                            3. How can I get involved with Tshiko Wellness Foundation?
+                        </span>
+                        <span class="accordion-icon w-9 h-9 rounded-full bg-white dark:bg-tshiko-navyLight text-tshiko-navy dark:text-white flex items-center justify-center shrink-0 shadow-sm transition-all duration-300 font-bold text-xl">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner">
+                            <div class="px-6 sm:px-8 pb-6 text-slate-600 dark:text-tshiko-cream/85 text-base leading-relaxed border-t border-tshiko-navy/5 dark:border-white/10 pt-4">
+                                You can contact our foundation through WhatsApp or email to enquire about our community programmes, initiatives and opportunities to collaborate.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 9 — CONTACT AND GET INVOLVED (#contact)
+    ====================================================================== -->
+    <section id="contact" class="py-20 lg:py-28 section-surface-cream venda-pattern relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Left Column: Official Contact Information -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-tshiko-navy border border-tshiko-navy/10 dark:border-white/15 text-tshiko-green dark:text-tshiko-leaf text-xs font-semibold uppercase tracking-wider mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-tshiko-green dark:bg-tshiko-leaf"></span>
+                        <span>Contact & Get Involved</span>
+                    </div>
+
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl text-tshiko-navy dark:text-white leading-tight mb-4">
+                        Let's Build Healthier, Stronger <span class="text-tshiko-green dark:text-tshiko-leaf">Communities Together.</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-tshiko-cream/85 text-base sm:text-lg leading-relaxed mb-8">
+                        Connect with Tshiko Wellness Foundation and become part of positive change.
+                    </p>
+
+                    <!-- Contact Cards -->
+                    <div class="space-y-4">
+                        <!-- Entity & Registration -->
+                        <div class="p-5 rounded-2xl bg-white/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/10 dark:border-white/15 shadow-soft">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-tshiko-green dark:text-tshiko-leaf">Foundation</p>
+                            <p class="font-heading font-bold text-base text-tshiko-navy dark:text-white mt-0.5">TSHIKO WELLNESS FOUNDATION</p>
+                            <p class="text-xs text-slate-500 dark:text-tshiko-cream/70 mt-1">Registration Number: <span class="font-semibold text-tshiko-navy dark:text-white">2026/621378/08</span></p>
+                        </div>
+
+                        <!-- Clickable Email -->
+                        <a href="mailto:Tshikowellnessfoundation@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl bg-white/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/10 dark:border-white/15 shadow-soft hover:border-tshiko-green transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight group-hover:bg-tshiko-navy text-tshiko-navy dark:text-tshiko-gold group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Email Address</span>
+                                <span class="block font-heading font-semibold text-sm sm:text-base text-tshiko-navy dark:text-white group-hover:text-tshiko-green dark:group-hover:text-tshiko-leaf truncate transition-colors">Tshikowellnessfoundation@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <!-- Clickable Telephone -->
+                        <a href="tel:0838224039" class="flex items-center gap-4 p-5 rounded-2xl bg-white/95 dark:bg-tshiko-navy/95 border border-tshiko-navy/10 dark:border-white/15 shadow-soft hover:border-tshiko-green transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight group-hover:bg-tshiko-navy text-tshiko-navy dark:text-tshiko-gold group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Contact Number</span>
+                                <span class="block font-heading font-semibold text-base text-tshiko-navy dark:text-white group-hover:text-tshiko-green dark:group-hover:text-tshiko-leaf transition-colors">083 822 4039</span>
+                            </div>
+                        </a>
+
+                        <!-- Direct WhatsApp CTA Button -->
+                        <a href="https://wa.me/27838224039" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-heading font-semibold text-base shadow-md hover:shadow-lg transition-all">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 448 512" aria-hidden="true">
+                                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                            </svg>
+                            <span>Chat With Us on WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Professional Enquiry Form -->
+                <div class="lg:col-span-7 reveal delay-200">
+                    <div class="bg-white/95 dark:bg-tshiko-navy/95 rounded-[2rem] p-8 sm:p-10 shadow-card border border-tshiko-navy/5 dark:border-white/10">
+                        <h3 class="font-heading font-bold text-2xl text-tshiko-navy dark:text-white mb-2">Send Us an Enquiry</h3>
+                        <p class="text-slate-500 dark:text-tshiko-cream/75 text-sm mb-8">Complete the form below to collaborate, volunteer, or enquire about our community programmes.</p>
+
+                        <!-- Custom Confirmation Message Box (Replaces alert()) -->
+                        <div id="form-feedback" class="hidden mb-6 p-5 rounded-2xl bg-tshiko-green/15 border border-tshiko-green/35 text-tshiko-navy dark:text-white">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-tshiko-green text-white flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                                <div>
+                                    <p class="font-heading font-bold text-sm text-tshiko-navy dark:text-white">Thank you for contacting Tshiko Wellness Foundation!</p>
+                                    <p class="text-xs text-slate-600 dark:text-tshiko-cream/80 mt-1">Your message has been prepared. You can also connect with us immediately via WhatsApp or email at Tshikowellnessfoundation@gmail.com.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="enquiry-form" class="space-y-5">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-tshiko-navy dark:text-tshiko-cream mb-2">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your full name" 
+                                       class="w-full px-4 py-3.5 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight border border-tshiko-navy/10 dark:border-white/15 text-tshiko-navy dark:text-white placeholder-slate-400 focus:outline-none focus:border-tshiko-green focus:bg-white dark:focus:bg-tshiko-navy transition-colors">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-tshiko-navy dark:text-tshiko-cream mb-2">Email Address *</label>
+                                    <input type="email" id="email" name="email" required placeholder="you@example.com" 
+                                           class="w-full px-4 py-3.5 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight border border-tshiko-navy/10 dark:border-white/15 text-tshiko-navy dark:text-white placeholder-slate-400 focus:outline-none focus:border-tshiko-green focus:bg-white dark:focus:bg-tshiko-navy transition-colors">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-tshiko-navy dark:text-tshiko-cream mb-2">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="e.g. 083 000 0000" 
+                                           class="w-full px-4 py-3.5 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight border border-tshiko-navy/10 dark:border-white/15 text-tshiko-navy dark:text-white placeholder-slate-400 focus:outline-none focus:border-tshiko-green focus:bg-white dark:focus:bg-tshiko-navy transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-tshiko-navy dark:text-tshiko-cream mb-2">Your Message *</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="How would you like to get involved or collaborate with our foundation?" 
+                                          class="w-full px-4 py-3.5 rounded-xl bg-tshiko-cream dark:bg-tshiko-navyLight border border-tshiko-navy/10 dark:border-white/15 text-tshiko-navy dark:text-white placeholder-slate-400 focus:outline-none focus:border-tshiko-green focus:bg-white dark:focus:bg-tshiko-navy transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-tshiko-green to-tshiko-leaf text-white font-heading font-semibold text-base shadow-md hover:shadow-glow-green hover:-translate-y-0.5 transition-all duration-300">
+                                <span>Submit Enquiry</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 10 — PREMIUM FOOTER
+    ====================================================================== -->
+    <footer class="bg-tshiko-navy/95 backdrop-blur-md text-white pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Four Brand Pillars Banner -->
+            <div class="pb-12 mb-12 border-b border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center">
+                <span class="font-heading font-semibold text-xs sm:text-sm tracking-wider uppercase text-tshiko-leaf">Mental Wellness</span>
+                <span class="text-tshiko-gold">•</span>
+                <span class="font-heading font-semibold text-xs sm:text-sm tracking-wider uppercase text-tshiko-cream">Physical Wellness</span>
+                <span class="text-tshiko-gold">•</span>
+                <span class="font-heading font-semibold text-xs sm:text-sm tracking-wider uppercase text-tshiko-leaf">Community Empowerment</span>
+                <span class="text-tshiko-gold">•</span>
+                <span class="font-heading font-semibold text-xs sm:text-sm tracking-wider uppercase text-tshiko-cream">Environmental Care</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Enlarged Official Logo & Description -->
+                <div class="lg:col-span-5">
+                    <a href="#home" class="inline-flex items-center gap-4 mb-5">
+                        <div class="w-20 h-20 rounded-2xl bg-white overflow-hidden flex items-center justify-center shadow-md shrink-0">
+                            <img src="logo.jpeg" alt="Tshiko Wellness Foundation Logo" class="w-full h-full object-contain p-1" onerror="this.src='https://placehold.co/160x160/FFFFFF/082B55?text=TSHIKO'">
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-heading font-extrabold text-xl tracking-tight text-white leading-none">TSHIKO</span>
+                            <span class="font-heading font-semibold text-xs tracking-widest text-tshiko-leaf uppercase mt-1.5">Wellness Foundation</span>
+                        </div>
+                    </a>
+                    <p class="text-tshiko-cream/80 text-sm leading-relaxed mb-4 max-w-md">
+                        Preserving Venda indigenous knowledge systems, advancing community wellness, encouraging healthy lifestyles, and empowering vulnerable groups across South Africa.
+                    </p>
+                    <p class="font-heading font-semibold text-sm text-tshiko-gold">
+                        Live Well • Do Good • Inspire Change
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-3">
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-white mb-5">Quick Navigation</h4>
+                    <ul class="space-y-3 text-sm text-tshiko-cream/80">
+                        <li><a href="#home" class="hover:text-tshiko-leaf transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-tshiko-leaf transition-colors">About Us</a></li>
+                        <li><a href="#services" class="hover:text-tshiko-leaf transition-colors">Services</a></li>
+                        <li><a href="#gallery" class="hover:text-tshiko-leaf transition-colors">Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-tshiko-leaf transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Registration -->
+                <div class="lg:col-span-4">
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-white mb-5">Connect With Us</h4>
+                    <ul class="space-y-3 text-sm text-tshiko-cream/85">
+                        <li>
+                            <span class="text-tshiko-cream/60 block text-xs">Registration Number:</span>
+                            <span class="font-semibold text-white">2026/621378/08</span>
+                        </li>
+                        <li>
+                            <span class="text-tshiko-cream/60 block text-xs">Email:</span>
+                            <a href="mailto:Tshikowellnessfoundation@gmail.com" class="hover:text-tshiko-leaf transition-colors break-all">Tshikowellnessfoundation@gmail.com</a>
+                        </li>
+                        <li>
+                            <span class="text-tshiko-cream/60 block text-xs">Contact Number:</span>
+                            <a href="tel:0838224039" class="hover:text-tshiko-leaf transition-colors">083 822 4039</a>
+                        </li>
+                        <li class="pt-2">
+                            <a href="https://wa.me/27838224039" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 hover:bg-[#25D366] text-white text-xs font-semibold transition-colors">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 448 512" aria-hidden="true">
+                                    <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                                </svg>
+                                <span>WhatsApp: 083 822 4039</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright Notice -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-tshiko-cream/60">
+                <p>&copy; 2026 Tshiko Wellness Foundation (Reg No: 2026/621378/08). All rights reserved.</p>
+                <p>Live Well • Do Good • Inspire Change</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         ORIGINAL WHATSAPP FLOATING ICON (FIXED BOTTOM-RIGHT)
+    ====================================================================== -->
+    <a href="https://wa.me/27838224039" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Chat with Tshiko Wellness Foundation on WhatsApp"
+       class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:shadow-[0_0_28px_rgba(37,211,102,0.75)] hover:scale-110 transition-all duration-300 animate-whatsapp group">
+        <!-- Official Genuine WhatsApp Brand SVG -->
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 448 512" aria-hidden="true">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+        <!-- Subtle Desktop Tooltip -->
+        <span class="hidden md:block absolute right-20 px-3.5 py-1.5 rounded-xl bg-tshiko-navy text-white text-xs font-heading font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+            Chat on WhatsApp
+        </span>
+    </a>
+
+    <!-- =====================================================================
+         INTERACTIVE JAVASCRIPT (NAVIGATION, BACKGROUND SLIDER, THEME TOGGLE, REVEAL, FAQ, FORM)
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 0. Global Full-Website Sliding Background (pic 1.jpeg to pic 7.jpeg)
+            const bgSlides = document.querySelectorAll('#global-bg-slider .bg-slide');
+            let currentSlideIndex = 0;
+
+            if (bgSlides.length > 1) {
+                setInterval(() => {
+                    bgSlides[currentSlideIndex].classList.remove('active');
+                    currentSlideIndex = (currentSlideIndex + 1) % bgSlides.length;
+                    bgSlides[currentSlideIndex].classList.add('active');
+                }, 5500);
+            }
+
+            // 0b. Day / Night Theme Toggle
+            const htmlEl = document.documentElement;
+            const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
+            const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+
+            // Check saved preference
+            if (localStorage.getItem('tshiko-theme') === 'dark') {
+                htmlEl.classList.add('dark');
+            }
+
+            function toggleTheme() {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                localStorage.setItem('tshiko-theme', isDark ? 'dark' : 'light');
+            }
+
+            if (themeToggleDesktop) themeToggleDesktop.addEventListener('click', toggleTheme);
+            if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
+
+            // 1. Mobile Navigation Drawer & Animated Hamburger
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamTop = document.getElementById('ham-top');
+            const hamMid = document.getElementById('ham-mid');
+            const hamBot = document.getElementById('ham-bot');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                mobileMenu.classList.toggle('hidden', !isMenuOpen);
+                menuBtn.setAttribute('aria-expanded', isMenuOpen);
+
+                if (isMenuOpen) {
+                    hamTop.classList.add('rotate-45', 'translate-x-1');
+                    hamMid.classList.add('opacity-0');
+                    hamBot.classList.add('-rotate-45', 'translate-x-1');
+                } else {
+                    hamTop.classList.remove('rotate-45', 'translate-x-1');
+                    hamMid.classList.remove('opacity-0');
+                    hamBot.classList.remove('-rotate-45', 'translate-x-1');
+                }
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (isMenuOpen) toggleMenu();
+                });
+            });
+
+            // 2. Scroll-Triggered Reveal Animations
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. Interactive FAQ Accordions
+            const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+            accordionTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const parentItem = trigger.closest('.accordion-item');
+                    const isOpen = parentItem.classList.contains('open');
+
+                    document.querySelectorAll('.accordion-item').forEach(item => {
+                        item.classList.remove('open');
+                    });
+
+                    if (!isOpen) {
+                        parentItem.classList.add('open');
+                    }
+                });
+            });
+
+            // 4. Contact Form Submission Handling (No alert() used)
+            const enquiryForm = document.getElementById('enquiry-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+                    const message = document.getElementById('message').value.trim();
+
+                    formFeedback.classList.remove('hidden');
+                    formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                    const subject = encodeURIComponent(`Website Enquiry from ${name}`);
+                    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`);
+                    
+                    setTimeout(() => {
+                        window.location.href = `mailto:Tshikowellnessfoundation@gmail.com?subject=${subject}&body=${body}`;
+                    }, 600);
+
+                    enquiryForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
